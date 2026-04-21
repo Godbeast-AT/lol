@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "full_name": { "type": "string" },
+        "bio": { "type": "string" },
+        "profile_picture_url": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "full_name"]
+    },
+    "PDF": {
+      "title": "PDF",
+      "description": "PDF resource information",
+      "type": "object",
+      "properties": {
+        "seller_id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "file_url": { "type": "string" },
+        "thumbnail_url": { "type": "string" },
+        "category": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seller_id", "title", "price", "file_url"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Record of a PDF purchase",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "pdf_id": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "pdf_id", "amount"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User review for a PDF",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "pdf_id": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "pdf_id", "rating"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/pdfs/{pdfId}": {
+      "schema": "PDF",
+      "description": "PDF resources"
+    },
+    "/purchases/{purchaseId}": {
+      "schema": "Purchase",
+      "description": "Purchase records"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "PDF reviews"
+    },
+    "/users/{userId}/favorites/{pdfId}": {
+      "schema": { "type": "object", "properties": { "created_at": { "type": "string", "format": "date-time" } } },
+      "description": "User favorite PDFs"
+    }
+  }
+}
